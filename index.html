@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>STUDENT ACADEMIC PERFORMANCE TRACKER by Unique the creative</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{margin:0;background:#f5f7fb;color:#111827}
+.app-shell{max-width:1100px;margin:0 auto;padding:16px 16px 40px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;padding:14px 16px;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:#111;font-weight:800;font-size:13px;line-height:1.2}
+.brand-mark{width:36px;height:36px;min-width:36px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;font-size:18px}
+.private-note{font-size:12px;color:#6b7280;display:flex;gap:6px;align-items:center}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block}
+.welcome{background:#111827;color:#fff;border-radius:16px;padding:22px;display:flex;justify-content:space-between;align-items:center;margin:16px 0}
+.welcome h1{font-size:28px;margin:6px 0}
+.welcome h1 span{color:#a7f3d0}
+.eyebrow{font-size:11px;letter-spacing:1.5px;font-weight:800;color:#6b7280;margin:0}
+.welcome .eyebrow{color:#a7f3d0}
+.welcome-copy{color:#d1d5db;margin:0;font-size:14px}
+.welcome-icon{font-size:32px}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.stat-card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.stat-label{font-size:12px;color:#6b7280}
+.stat-value{font-size:26px;font-weight:900;margin:6px 0}
+.stat-unit{font-size:14px;color:#6b7280}
+.stat-foot{font-size:12px;color:#9ca3af}
+.content-grid{display:grid;gap:16px}
+.panel{background:#fff;border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.panel-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.panel-heading h2{margin:4px 0;font-size:18px}
+.heading-icon{font-size:22px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid #e5e7eb;border-radius:10px;font-size:14px;background:#f9fafb;outline:none}
+input:focus,select:focus{border-color:#111827;background:#fff}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.primary-button{width:100%;margin-top:16px;background:#111827;color:#fff;border:0;padding:13px;border-radius:10px;font-weight:700;cursor:pointer}
+.form-hint{text-align:center;font-size:12px;color:#9ca3af}
+.section-count{background:#f3f4f6;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.course-list,.assessment-list,.exam-list,.lecture-list,.reading-list{display:grid;gap:10px}
+.item{border:1px solid #eef2f7;border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f9fafb}
+.item b{font-size:14px}
+.item small{color:#6b7280}
+.del{border:0;background:#fee2e2;color:#dc2626;padding:7px 10px;border-radius:8px;cursor:pointer}
+.exam-form-fields,.lecture-form-fields{display:grid;gap:4px}
+.calculator-keys{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.calculator-keys button{padding:13px 0;border:0;border-radius:10px;background:#f3f4f6;font-weight:700;cursor:pointer}
+.calc-equals{background:#111827!important;color:#fff}
+.calc-clear{background:#fee2e2!important;color:#dc2626}
+.calculator-display{font-size:20px;font-weight:800}
+.calculator-status{font-size:12px;color:#6b7280}
+.reading-timer-display{font-size:32px;font-weight:900;text-align:center;margin:12px 0}
+.timer-reset{border:0;background:#eee;padding:10px 14px;border-radius:10px}
+footer{text-align:center;color:#9ca3af;font-size:13px;margin-top:10px}
+@media(min-width:768px){.stats-grid{grid-template-columns:repeat(4,1fr)}.content-grid{grid-template-columns:1fr 1fr}.exam-form-fields,.lecture-form-fields{grid-template-columns:1fr 1fr 1fr}.welcome h1{font-size:36px}}
+.sr-only{position:absolute;left:-9999px}
+.empty{color:#9ca3af;font-size:14px;text-align:center;padding:14px}
+</style>
+</head>
+<body>
+<main class="app-shell">
+<header class="topbar">
+<a class="brand" href="#top"><span class="brand-mark">S</span><span>STUDENT ACADEMIC PERFORMANCE TRACKER<br>by Unique the creative</span></a>
+<span class="private-note"><span class="status-dot"></span> Your progress, in one place</span>
+</header>
+
+<section class="welcome"><div><p class="eyebrow">YOUR ACADEMIC OVERVIEW</p><h1>Make progress <span>visible.</span></h1><p class="welcome-copy">Keep your grades organized and see how you're doing, one assessment at a time.</p></div><div class="welcome-icon">✦</div></section>
+
+<section class="stats-grid">
+<article class="stat-card"><span class="stat-label">Overall average</span><div class="stat-value"><span id="overallAverage">—</span><span class="stat-unit">%</span></div><span class="stat-foot" id="averageNote">Add a grade to get started</span></article>
+<article class="stat-card"><span class="stat-label">Estimated CGPA</span><div class="stat-value"><span id="estimatedGpa">—</span><span class="stat-unit">/ 5.0</span></div><span class="stat-foot">Approximate, based on your average</span></article>
+<article class="stat-card"><span class="stat-label">Courses tracked</span><div class="stat-value" id="courseCount">0</div><span class="stat-foot">Unique courses with grades</span></article>
+<article class="stat-card"><span class="stat-label">Assessments</span><div class="stat-value" id="assessmentCount">0</div><span class="stat-foot">Grades in your tracker</span></article>
+</section>
+
+<div class="content-grid">
+<section class="panel"><div class="panel-heading"><div><p class="eyebrow">KEEP IT UPDATED</p><h2>Add an assessment</h2></div><span class="heading-icon">＋</span></div>
+<form id="gradeForm">
+<label>Course code</label><input id="courseCode" placeholder="e.g. BIO 101" required />
+<div class="form-row"><div><label>Points earned</label><input id="earned" type="number" min="0" step="any" placeholder="86" required /></div><div><label>Points possible</label><input id="possible" type="number" min="0.01" step="any" placeholder="100" required /></div></div>
+<label>Letter grade</label><select id="letterGrade" required><option value="" disabled selected>Select a grade</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select>
+<button class="primary-button" type="submit">Add to my grades →</button><p class="form-hint">Your grades are saved in this browser.</p>
+</form></section>
+
+<section class="panel"><div class="panel-heading"><div><p class="eyebrow">AT A GLANCE</p><h2>Course performance</h2></div><span class="section-count" id="courseSectionCount">0 courses</span></div><div id="courseList" class="course-list"></div></section>
+</div>
+
+<section class="panel"><div class="panel-heading"><div><p class="eyebrow">YOUR GRADEBOOK</p><h2>Recent assessments</h2></div><span class="section-count" id="assessmentSectionCount">0 entries</span></div><div id="assessmentList" class="assessment-list"></div></section>
+
+<section class="panel"><div class="panel-heading"><div><p class="eyebrow">PLAN AHEAD</p><h2>Exam countdown</h2></div><span class="section-count" id="examSectionCount">0 exams</span></div>
+<form id="examForm"><div class="exam-form-fields"><div><label>Course code</label><input id="examCourseCode" required placeholder="e.g. BIO 101" /></div><div><label>Exam</label><input id="examTitle" required placeholder="e.g. Biology final" /></div><div><label>Exam date</label><input id="examDate" type="date" required /></div></div><button class="primary-button" type="submit">Add exam ＋</button></form><div id="examList" class="exam-list"></div></section>
+
+<section class="panel"><div class="panel-heading"><div><p class="eyebrow">STAY ON TRACK</p><h2>Lecture checklist</h2></div><span class="section-count" id="lectureSectionCount">0 lectures</span></div>
+<form id="lectureForm"><div class="lecture-form-fields"><div><label>Course code</label><input id="lectureCode" required placeholder="e.g. BIO 101" /></div><div><label>Lecture</label><input id="lectureTitle" required placeholder="e.g. Cell structure" /></div><div><label>Date</label><input id="lectureDate" type="date" required /></div></div><button class="primary-button" type="submit">Add lecture ＋</button></form><div id="lectureList" class="lecture-list"></div></section>
+
+<section class="panel"><div class="panel-heading"><div><p class="eyebrow">READ AND REVIEW</p><h2>Reading checklist</h2></div><span class="section-count" id="readingSectionCount">0 topics</span></div>
+<form id="readingTimerForm"><label>Reading time (minutes)</label><input id="readingMinutes" type="number" min="1" max="180" value="25" required /><div style="display:flex;gap:10px;margin-top:10px"><button class="primary-button" style="margin:0" type="submit">Start timer</button><button class="timer-reset" id="resetReadingTimer" type="button">Reset</button></div><div class="reading-timer-display" id="readingTimerDisplay">00:25:00</div><p id="readingTimerStatus" style="text-align:center;color:#6b7280;font-size:13px">Set your reading time and start when ready.</p></form>
+<form id="readingForm"><label>Topic to read</label><input id="readingTopic" required placeholder="e.g. Cell structure" /><button class="primary-button" type="submit">Add topic ＋</button></form><div id="readingList" class="reading-list"></div></section>
+
+<section class="panel"><div class="panel-heading"><div><p class="eyebrow">QUICK CALCULATIONS</p><h2>Scientific calculator</h2></div><span class="section-count">On this device</span></div>
+<input id="calculatorDisplay" class="calculator-display" placeholder="Enter an expression" /><p class="calculator-status">Use sin, cos, tan, log, ln, √, and ^ for powers.</p>
+<div class="calculator-keys" id="calculatorKeys">
+<button type="button" data-insert="sin(">sin</button><button type="button" data-insert="cos(">cos</button><button type="button" data-insert="tan(">tan</button><button type="button" data-insert="sqrt(">√</button><button type="button" data-insert="^">xʸ</button>
+<button type="button" data-insert="7">7</button><button type="button" data-insert="8">8</button><button type="button" data-insert="9">9</button><button type="button" data-insert="("> ( </button><button type="button" data-insert=")"> ) </button>
+<button type="button" data-insert="4">4</button><button type="button" data-insert="5">5</button><button type="button" data-insert="6">6</button><button type="button" data-insert="*">×</button><button type="button" data-insert="/">÷</button>
+<button type="button" data-insert="1">1</button><button type="button" data-insert="2">2</button><button type="button" data-insert="3">3</button><button type="button" data-insert="+">+</button><button type="button" data-insert="-">−</button>
+<button type="button" data-insert="0">0</button><button type="button" data-insert=".">.</button><button type="button" data-insert="pi">π</button><button type="button" data-insert="e">e</button><button type="button" class="calc-clear" data-action="clear">AC</button>
+<button type="button" data-insert="log(">log</button><button type="button" data-insert="ln(">ln</button><button type="button" data-action="backspace">⌫</button><button type="button" data-action="angle">DEG</button><button type="button" class="calc-equals" data-action="equals">=</button>
+</div></section>
+<footer>Small steps add up. Keep showing up for yourself.</footer>
+</main>
+<script>
+let grades=JSON.parse(localStorage.getItem('grades')||'[]');
+let exams=JSON.parse(localStorage.getItem('exams')||'[]');
+let lectures=JSON.parse(localStorage.getItem('lectures')||'[]');
+let readings=JSON.parse(localStorage.getItem('readings')||'[]');
+function save(){localStorage.setItem('grades',JSON.stringify(grades));localStorage.setItem('exams',JSON.stringify(exams));localStorage.setItem('lectures',JSON.stringify(lectures));localStorage.setItem('readings',JSON.stringify(readings));render();}
+function gpaFromAvg(a){if(a>=70)return 5;if(a>=60)return 4;if(a>=50)return 3;if(a>=45)return 2;if(a>=40)return 1;return 0;}
+function render(){
+ let totalE=0,totalP=0; grades.forEach(g=>{totalE+=+g.earned;totalP+=+g.possible;});
+ let avg=totalP? (totalE/totalP*100):0;
+ document.getElementById('overallAverage').textContent=grades.length?avg.toFixed(0):'—';
+ document.getElementById('estimatedGpa').textContent=grades.length?gpaFromAvg(avg).toFixed(1):'—';
+ document.getElementById('averageNote').textContent=grades.length? 'Based on '+grades.length+' assessment(s)':'Add a grade to get started';
+ let courses=[...new Set(grades.map(g=>g.course))];
+ document.getElementById('courseCount').textContent=courses.length;
+ document.getElementById('assessmentCount').textContent=grades.length;
+ document.getElementById('courseSectionCount').textContent=courses.length+' courses';
+ document.getElementById('assessmentSectionCount').textContent=grades.length+' entries';
+ document.getElementById('examSectionCount').textContent=exams.length+' exams';
+ document.getElementById('lectureSectionCount').textContent=lectures.length+' lectures';
+ document.getElementById('readingSectionCount').textContent=readings.length+' topics';
+ let cl=document.getElementById('courseList'); cl.innerHTML=courses.length?'':'<p class="empty">No courses yet. Add a grade above.</p>';
+ courses.forEach(c=>{let gs=grades.filter(g=>g.course===c);let e=gs.reduce((s,g)=>s+ +g.earned,0);let p=gs.reduce((s,g)=>s+ +g.possible,0);let a=p?e/p*100:0;cl.innerHTML+=`<div class="item"><div><b>${c}</b><br><small>${gs.length} assessment(s)</small></div><b>${a.toFixed(0)}%</b></div>`});
+ let al=document.getElementById('assessmentList'); al.innerHTML=grades.length?'':'<p class="empty">No assessments yet.</p>';
+ [...grades].reverse().forEach((g,i)=>{let idx=grades.length-1-i;let pct=(g.earned/g.possible*100).toFixed(0);al.innerHTML+=`<div class="item"><div><b>${g.course} — ${g.letter}</b><br><small>${g.earned} / ${g.possible} • ${pct}%</small></div><button class="del" onclick="delGrade(${idx})">Delete</button></div>`});
+ let el=document.getElementById('examList'); el.innerHTML=exams.length?'':'<p class="empty">No exams yet.</p>';
+ exams.forEach((e,i)=>{let days=Math.ceil((new Date(e.date)-new Date())/86400000);el.innerHTML+=`<div class="item"><div><b>${e.course} — ${e.title}</b><br><small>${e.date} • ${days>=0?days+' days left':'Past'}</small></div><button class="del" onclick="delExam(${i})">Delete</button></div>`});
+ let ll=document.getElementById('lectureList'); ll.innerHTML=lectures.length?'':'<p class="empty">No lectures yet.</p>';
+ lectures.forEach((l,i)=>{ll.innerHTML+=`<div class="item"><div><b>${l.course} — ${l.title}</b><br><small>${l.date} • ${l.done?'Done':'Pending'}</small></div><div><button class="del" style="background:#dcfce7;color:#166534" onclick="toggleLecture(${i})">${l.done?'Undo':'Done'}</button> <button class="del" onclick="delLecture(${i})">Delete</button></div></div>`});
+ let rl=document.getElementById('readingList'); rl.innerHTML=readings.length?'':'<p class="empty">No topics yet.</p>';
+ readings.forEach((r,i)=>{rl.innerHTML+=`<div class="item"><div><b>${r.topic}</b><br><small>${r.done?'Done':'Pending'}</small></div><div><button class="del" style="background:#dcfce7;color:#166534" onclick="toggleReading(${i})">${r.done?'Undo':'Done'}</button> <button class="del" onclick="delReading(${i})">Delete</button></div></div>`});
+}
+function delGrade(i){grades.splice(i,1);save();}
+function delExam(i){exams.splice(i,1);save();}
+function delLecture(i){lectures.splice(i,1);save();}
+function delReading(i){readings.splice(i,1);save();}
+function toggleLecture(i){lectures[i].done=!lectures[i].done;save();}
+function toggleReading(i){readings[i].done=!readings[i].done;save();}
+document.getElementById('gradeForm').addEventListener('submit',e=>{e.preventDefault();grades.push({course:courseCode.value.trim().toUpperCase(),earned:earned.value,possible:possible.value,letter:letterGrade.value});e.target.reset();save();});
+document.getElementById('examForm').addEventListener('submit',e=>{e.preventDefault();exams.push({course:examCourseCode.value.trim().toUpperCase(),title:examTitle.value,date:examDate.value});e.target.reset();save();});
+document.getElementById('lectureForm').addEventListener('submit',e=>{e.preventDefault();lectures.push({course:lectureCode.value.trim().toUpperCase(),title:lectureTitle.value,date:lectureDate.value,done:false});e.target.reset();save();});
+document.getElementById('readingForm').addEventListener('submit',e=>{e.preventDefault();readings.push({topic:readingTopic.value,done:false});e.target.reset();save();});
+// Timer
+let timerInt=null, timerLeft=25*60;
+function fmt(s){let h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0');}
+document.getElementById('readingTimerForm').addEventListener('submit',e=>{e.preventDefault();clearInterval(timerInt);timerLeft=+readingMinutes.value*60;document.getElementById('readingTimerDisplay').textContent=fmt(timerLeft);document.getElementById('readingTimerStatus').textContent='Reading... stay focused!';timerInt=setInterval(()=>{timerLeft--;document.getElementById('readingTimerDisplay').textContent=fmt(Math.max(0,timerLeft));if(timerLeft<=0){clearInterval(timerInt);document.getElementById('readingTimerStatus').textContent='Time up! Good job.';}},1000);});
+document.getElementById('resetReadingTimer').addEventListener('click',()=>{clearInterval(timerInt);timerLeft=25*60;document.getElementById('readingTimerDisplay').textContent=fmt(timerLeft);document.getElementById('readingTimerStatus').textContent='Set your reading time and start when ready.';});
+// Calculator
+let isDeg=true; let disp=document.getElementById('calculatorDisplay');
+document.getElementById('calculatorKeys').addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let ins=b.dataset.insert,act=b.dataset.action;if(ins){disp.value+=ins;}else if(act==='clear')disp.value='';else if(act==='backspace')disp.value=disp.value.slice(0,-1);else if(act==='angle'){isDeg=!isDeg;b.textContent=isDeg?'DEG':'RAD';}else if(act==='equals'){try{let expr=disp.value.replace(/pi/g,'Math.PI').replace(/e(?![a-z])/g,'Math.E').replace(/\^/g,'**').replace(/sqrt\(/g,'Math.sqrt(').replace(/log\(/g,'Math.log10(').replace(/ln\(/g,'Math.log(');if(isDeg){expr=expr.replace(/sin\(/g,'Math.sin((Math.PI/180)*').replace(/cos\(/g,'Math.cos((Math.PI/180)*').replace(/tan\(/g,'Math.tan((Math.PI/180)*');}else{expr=expr.replace(/sin\(/g,'Math.sin(').replace(/cos\(/g,'Math.cos(').replace(/tan\(/g,'Math.tan(');}let r=eval(expr);disp.value=Number(r.toFixed(6));}catch{alert('Check your expression');}}});
+render();
+</script>
+</body>
+</html>
