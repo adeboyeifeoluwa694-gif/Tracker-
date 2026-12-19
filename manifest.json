@@ -1,0 +1,17 @@
+{
+  "name": "Unique Tracker",
+  "short_name": "Tracker",
+  "description": "Track your grades, calculate CGPA and stay on top of your semester.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#6C5CE7",
+  "icons": [
+    {
+      "src": "IMG-20261219-WA8535.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
